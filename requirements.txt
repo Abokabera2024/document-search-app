@@ -1,0 +1,16 @@
+flask==3.0.0
+flask-sqlalchemy==3.1.1
+leann-core
+python-docx
+PyPDF2
+werkzeug==3.0.1
+transformers
+torch
+sentence-transformers
+google-generativeai
+python-dotenv
+requests
+openpyxl
+python-pptx
+Pillow
+reportlab

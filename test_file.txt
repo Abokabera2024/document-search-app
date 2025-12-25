@@ -1,0 +1,26 @@
+# ملف تجريبي للاختبار
+هذا ملف نصي بسيط للاختبار.
+
+يحتوي على نص عربي وإنجليزي.
+
+LEANN is an innovative vector database that democratizes personal AI.
+
+يمكنك استخدام هذا الملف لاختبار التطبيق.
+
+المميزات الرئيسية:
+1. البحث الدلالي الذكي
+2. توفير 97% من مساحة التخزين
+3. خصوصية كاملة - كل شيء محلي
+4. سرعة عالية في البحث
+5. دعم متعدد للغات
+
+Testing the application:
+- Upload this file
+- Search for keywords
+- Try the AI chat feature
+
+الذكاء الاصطناعي والتعلم الآلي أصبحا جزءاً أساسياً من حياتنا اليومية.
+Machine learning and artificial intelligence are transforming how we work.
+
+تطبيقات البحث في المستندات مفيدة جداً للباحثين والطلاب.
+Document search applications are very useful for researchers and students.

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البحث في المستندات - LEANN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+            <h1>🔍 البحث الذكي في المستندات</h1>
+            <p class="subtitle">مدعوم بتقنية LEANN Vector Database</p>
+            <div style="margin-top: 15px;">
+                <a href="/dashboard" class="btn btn-secondary" style="text-decoration: none;">📊 لوحة التحكم</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- قسم رفع الملفات -->
+            <section class="upload-section">
+                <h2>📤 رفع مستند</h2>
+                <div class="upload-area" id="uploadArea">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>اسحب الملف هنا أو انقر للاختيار</p>
+                    <p class="file-types">PDF, DOCX, TXT, MD, XLSX, PPTX</p>
+                    <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,.xlsx,.xls,.pptx" style="display: none;">
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+                <div id="uploadProgress" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- قسم الفهارس المتاحة -->
+            <section class="indexes-section">
+                <h2>📚 الفهارس المتاحة</h2>
+                <div id="indexesList" class="indexes-list">
+                    <p class="empty-message">لا توجد فهارس. قم برفع ملف أولاً.</p>
+                </div>
+            </section>
+
+            <!-- قسم البحث -->
+            <section class="search-section">
+                <h2>🔎 البحث</h2>
+                <div class="search-controls">
+                    <select id="indexSelect" class="select-box">
+                        <option value="">اختر فهرس للبحث</option>
+                    </select>
+                    <div class="search-input-group">
+                        <input type="text" id="searchInput" placeholder="ابحث في المستندات..." class="search-input">
+                        <button id="searchBtn" class="btn btn-primary">بحث</button>
+                        <button id="advancedSearchBtn" class="btn btn-secondary" onclick="toggleAdvancedFilters()">⚙️ فلاتر</button>
+                    </div>
+                    
+                    <!-- الفلاتر المتقدمة -->
+                    <div id="advancedFilters" class="advanced-filters" style="display: none;">
+                        <h4>🔧 البحث المتقدم</h4>
+                        <div class="filter-row">
+                            <label>
+                                نوع الملف:
+                                <select id="filterFileType" class="filter-input">
+                                    <option value="">الكل</option>
+                                    <option value="pdf">PDF</option>
+                                    <option value="docx">DOCX</option>
+                                    <option value="xlsx">Excel</option>
+                                    <option value="pptx">PowerPoint</option>
+                                    <option value="txt">Text</option>
+                                </select>
+                            </label>
+                            <label>
+                                الحد الأدنى للتطابق:
+                                <input type="range" id="filterMinScore" class="filter-input" min="0" max="100" value="0">
+                                <span id="minScoreValue">0%</span>
+                            </label>
+                            <label>
+                                ترتيب:
+                                <select id="filterSortBy" class="filter-input">
+                                    <option value="score">الأعلى تطابقاً</option>
+                                    <option value="date">الأحدث</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="search-options">
+                        <label>
+                            عدد النتائج:
+                            <input type="number" id="topK" value="5" min="1" max="20" class="input-number">
+                        </label>
+                        <button id="chatBtn" class="btn btn-secondary">محادثة AI</button>
+                    </div>
+                </div>
+                <div id="searchResults" class="results-container"></div>
+                <div id="exportButtons" class="export-buttons" style="display: none;">
+                    <h3>📤 تصدير النتائج</h3>
+                    <div class="button-group">
+                        <button onclick="exportResults('json')" class="btn btn-export">📋 JSON</button>
+                        <button onclick="exportResults('excel')" class="btn btn-export">📊 Excel</button>
+                        <button onclick="exportResults('pdf')" class="btn btn-export">📄 PDF</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم المحادثة -->
+            <section class="chat-section" id="chatSection" style="display: none;">
+                <h2>💬 محادثة مع المستند</h2>
+                <div class="chat-container" id="chatContainer">
+                    <div class="chat-messages" id="chatMessages"></div>
+                </div>
+                <div class="chat-input-group">
+                    <input type="text" id="chatInput" placeholder="اسأل أي سؤال عن المستند..." class="chat-input">
+                    <button id="sendChatBtn" class="btn btn-primary">إرسال</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

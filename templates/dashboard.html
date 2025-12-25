@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px var(--shadow);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--text-color);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        .chart-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+        
+        .top-documents-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .top-doc-item {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .top-doc-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        
+        .doc-name {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+        
+        .doc-count {
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .recent-searches {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .search-item {
+            background: var(--bg-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-right: 3px solid var(--primary-color);
+        }
+        
+        .search-query {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .search-meta {
+            font-size: 0.85rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">الوضع الليلي</span>
+            </button>
+            <h1>📊 لوحة التحكم والإحصائيات</h1>
+            <p class="subtitle">نظرة شاملة على أداء النظام</p>
+            <div style="margin-top: 15px;">
+                <a href="/" class="btn btn-primary">← العودة للرئيسية</a>
+                <button onclick="refreshStats()" class="btn btn-secondary">🔄 تحديث</button>
+                <button onclick="clearCache()" class="btn btn-export">🗑️ مسح Cache</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- إحصائيات رئيسية -->
+            <section>
+                <h2>📈 الإحصائيات الرئيسية</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📄</div>
+                        <div class="stat-value" id="totalDocuments">0</div>
+                        <div class="stat-label">إجمالي المستندات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔍</div>
+                        <div class="stat-value" id="totalSearches">0</div>
+                        <div class="stat-label">عمليات البحث</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-value" id="totalChats">0</div>
+                        <div class="stat-label">المحادثات</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-value" id="cacheHitRate">0%</div>
+                        <div class="stat-label">معدل إصابة Cache</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- أكثر المستندات استخداماً -->
+            <section>
+                <h2>🏆 أكثر المستندات استخداماً</h2>
+                <div class="chart-container">
+                    <ul class="top-documents-list" id="topDocumentsList">
+                        <li class="empty-message">جاري التحميل...</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- أحدث عمليات البحث -->
+            <section>
+                <h2>🔎 أحدث عمليات البحث</h2>
+                <div class="recent-searches" id="recentSearches">
+                    <div class="empty-message">جاري التحميل...</div>
+                </div>
+            </section>
+
+            <!-- إحصائيات Cache -->
+            <section>
+                <h2>💾 إحصائيات Cache</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔍</div>
+                        <div class="stat-value" id="searchCacheHits">0</div>
+                        <div class="stat-label">Search Cache Hits</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-value" id="chatCacheHits">0</div>
+                        <div class="stat-label">Chat Cache Hits</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-value" id="cachedItems">0</div>
+                        <div class="stat-label">عناصر محفوظة</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">💽</div>
+                        <div class="stat-value" id="cacheSize">0 KB</div>
+                        <div class="stat-label">حجم Cache</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // تحميل الثيم
+        function loadThemePreference() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeButton(savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        }
+
+        function updateThemeButton(theme) {
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+            if (theme === 'dark') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'الوضع النهاري';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'الوضع الليلي';
+            }
+        }
+
+        // تحميل الإحصائيات
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/statistics');
+                const data = await response.json();
+
+                if (data.success) {
+                    const stats = data.statistics;
+
+                    // الإحصائيات الرئيسية
+                    document.getElementById('totalDocuments').textContent = stats.total_documents;
+                    document.getElementById('totalSearches').textContent = stats.total_searches;
+                    document.getElementById('totalChats').textContent = stats.total_chats;
+
+                    // إحصائيات Cache
+                    const searchCache = stats.cache.search;
+                    const chatCache = stats.cache.chat;
+
+                    document.getElementById('cacheHitRate').textContent = searchCache.hit_rate + '%';
+                    document.getElementById('searchCacheHits').textContent = searchCache.cache_hits;
+                    document.getElementById('chatCacheHits').textContent = chatCache.cache_hits;
+                    document.getElementById('cachedItems').textContent = 
+                        searchCache.cached_items + chatCache.cached_items;
+                    
+                    const totalCacheSize = (searchCache.cache_size_bytes + chatCache.cache_size_bytes) / 1024;
+                    document.getElementById('cacheSize').textContent = totalCacheSize.toFixed(2) + ' KB';
+
+                    // أكثر المستندات استخداماً
+                    const topDocsList = document.getElementById('topDocumentsList');
+                    if (stats.top_documents.length > 0) {
+                        topDocsList.innerHTML = stats.top_documents.map(doc => `
+                            <li class="top-doc-item">
+                                <span class="doc-name">📄 ${doc.filename}</span>
+                                <span class="doc-count">${doc.access_count} عملية</span>
+                            </li>
+                        `).join('');
+                    } else {
+                        topDocsList.innerHTML = '<li class="empty-message">لا توجد مستندات بعد</li>';
+                    }
+
+                    // أحدث عمليات البحث
+                    const recentSearchesDiv = document.getElementById('recentSearches');
+                    if (stats.recent_searches.length > 0) {
+                        recentSearchesDiv.innerHTML = stats.recent_searches.map(search => `
+                            <div class="search-item">
+                                <div class="search-query">"${search.query}"</div>
+                                <div class="search-meta">
+                                    📊 ${search.results_count} نتيجة • 
+                                    ⏱️ ${search.response_time}s • 
+                                    🔧 ${search.search_method}
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        recentSearchesDiv.innerHTML = '<div class="empty-message">لا توجد عمليات بحث بعد</div>';
+                    }
+                }
+            } catch (error) {
+                console.error('خطأ في تحميل الإحصائيات:', error);
+            }
+        }
+
+        function refreshStats() {
+            loadStatistics();
+            alert('✅ تم تحديث الإحصائيات');
+        }
+
+        async function clearCache() {
+            if (!confirm('هل أنت متأكد من مسح الـ Cache؟')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/cache/clear', {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('✅ تم مسح Cache بنجاح');
+                    loadStatistics();
+                } else {
+                    alert('❌ خطأ: ' + data.error);
+                }
+            } catch (error) {
+                alert('❌ خطأ في مسح Cache: ' + error.message);
+            }
+        }
+
+        // تحميل عند بدء الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            loadThemePreference();
+            loadStatistics();
+        });
+    </script>
+</body>
+</html>
