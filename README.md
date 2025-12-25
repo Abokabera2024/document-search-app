@@ -1,4 +1,4 @@
-# 🔍 Document Search App with AI - تطبيق البحث الذكي في المستندات
+# 🔍 Document Search App with AI
 
 <div align="center">
 
@@ -7,343 +7,317 @@
 ![Flask](https://img.shields.io/badge/flask-3.0.0-red.svg)
 ![License](https://img.shields.io/badge/license-MIT-yellow.svg)
 
-**تطبيق ويب ذكي ومتقدم للبحث في المستندات باستخدام الذكاء الاصطناعي**
+**Advanced AI-Powered Document Search Application with Full Arabic Support**
 
-[المميزات](#المميزات-الرئيسية-) • [التثبيت](#التثبيت-) • [الاستخدام](#الاستخدام-) • [المساهمة](#المساهمة-) • [الرخصة](#الرخصة-)
+[Features](#key-features-) • [Installation](#quick-installation-) • [Usage](#advanced-usage-) • [Contributing](#contributing-) • [License](#license-)
 
 </div>
 
 ---
 
-## 👨‍💻 المطور
+## 👨‍💻 Developer
 
 **Dr. Zakaria Abokabera**
-- 🎓 خبير في الذكاء الاصطناعي والتحليل الجنائي
-- 💼 متخصص في معالجة اللغات الطبيعية والرؤية الحاسوبية
-- 🔬 باحث في مجال الأمن والتوثيق الرقمي
+- 🎓 AI & Forensic Analysis Expert
+- 💼 Specialist in Natural Language Processing & Computer Vision
+- 🔬 Researcher in Digital Security & Authentication
 
 ---
 
-## 📖 نظرة عامة
+## 📖 Overview
 
-تطبيق ويب متطور يستخدم تقنيات الذكاء الاصطناعي للبحث الدلالي في المستندات مع دعم كامل للغة العربية. يوفر واجهة سهلة الاستخدام مع ميزات متقدمة مثل المحادثة الذكية، التحليلات، والتصدير الشامل.
+An advanced web application that uses artificial intelligence for semantic document search with full Arabic language support. Features an intuitive interface with advanced capabilities including intelligent chat, analytics, and comprehensive export options.
 
-## المميزات الرئيسية ✨
+## Key Features ✨
 
-### 🔍 البحث الذكي
-- **البحث الدلالي المتقدم**: استخدام LEANN للبحث المتقدم مع Caching ذكي
-- **معالجة اللغة العربية**: دعم كامل ومحسّن للغة العربية مع تطبيع النصوص
-- **فلاتر متقدمة**: البحث حسب نوع الملف، درجة التطابق، والترتيب
-- **Highlighting**: تمييز الكلمات المطابقة في النتائج
+### 🔍 Smart Search
+- **Advanced Semantic Search**: LEANN-powered search with intelligent caching
+- **Arabic Language Processing**: Full Arabic support with text normalization
+- **Advanced Filters**: Filter by file type, match score, and sorting
+- **Highlighting**: Matched keywords highlighted in results
 
-### 📄 دعم متعدد للملفات
-- PDF - قراءة وفهرسة ملفات PDF
-- DOCX - معالجة مستندات Word
-- Excel (XLSX, XLS) - استخراج البيانات من جداول Excel
-- PowerPoint (PPTX) - قراءة محتوى العروض التقديمية
-- TXT, MD - النصوص العادية و Markdown
+### 📄 Multi-Format Support
+- **PDF** - Read and index PDF files
+- **DOCX** - Process Word documents  
+- **Excel (XLSX, XLS)** - Extract data from spreadsheets
+- **PowerPoint (PPTX)** - Read presentation content
+- **TXT, MD** - Plain text and Markdown files
 
-### 💬 محادثة AI متطورة
-- **Memory System**: تذكر سياق المحادثات السابقة
-- **OpenRouter Integration**: استخدام نماذج AI متقدمة
-- **Session Management**: إدارة جلسات المحادثة
-- **Context-Aware**: فهم السياق والأسئلة المترابطة
+### 💬 Advanced AI Chat
+- **Memory System**: Remembers conversation context
+- **OpenRouter Integration**: Uses advanced AI models
+- **Session Management**: Manages chat sessions
+- **Context-Aware**: Understands context and related questions
 
-### 📤 التصدير الشامل
-- **JSON**: تصدير النتائج بصيغة JSON
-- **Excel**: إنشاء تقارير Excel منسقة
-- **PDF**: توليد تقارير PDF احترافية
+### 📤 Comprehensive Export
+- **JSON**: Export results in JSON format
+- **Excel**: Create formatted Excel reports
+- **PDF**: Generate professional PDF reports
 
-### 💾 قاعدة البيانات المتقدمة
-- **SQLite Integration**: تخزين دائم للبيانات
-- **Search History**: سجل كامل لعمليات البحث
-- **Chat History**: حفظ جميع المحادثات
-- **Export Tracking**: تتبع عمليات التصدير
+### 💾 Advanced Database
+- **SQLite Integration**: Persistent data storage
+- **Search History**: Complete search operation logs
+- **Chat History**: Save all conversations
+- **Export Tracking**: Track export operations
 
-### ⚡ تحسينات الأداء
-- **Smart Caching**: نظام Cache ذكي للبحث والمحادثات
-- **Hit Rate Tracking**: متابعة كفاءة الـ Cache
-- **Auto Cleanup**: تنظيف تلقائي للبيانات المنتهية
+### ⚡ Performance Optimizations
+- **Smart Caching**: Intelligent cache system for search and chat
+- **Hit Rate Tracking**: Monitor cache efficiency
+- **Auto Cleanup**: Automatic cleanup of expired data
 
-### 🎨 واجهة مستخدم عصرية
-- **Dark Mode**: وضع ليلي مريح للعينين
-- **Responsive Design**: متوافق مع جميع الأجهزة
-- **Modern UI**: تصميم عصري وسهل الاستخدام
-- **Real-time Updates**: تحديثات فورية
+### 🎨 Modern UI
+- **Dark Mode**: Eye-friendly night mode
+- **Responsive Design**: Compatible with all devices
+- **Modern UI**: Clean and easy-to-use design
+- **Real-time Updates**: Instant updates
 
-### 📊 Dashboard التحليلي
-- **Statistics**: إحصائيات شاملة عن الاستخدام
-- **Top Documents**: أكثر المستندات استخداماً
-- **Recent Activity**: آخر العمليات
-- **Cache Analytics**: تحليل أداء الـ Cache
+### 📊 Analytics Dashboard
+- **Statistics**: Comprehensive usage statistics
+- **Top Documents**: Most accessed documents
+- **Recent Activity**: Latest operations
+- **Cache Analytics**: Cache performance analysis
 
-### 🔒 الأمان والخصوصية
-- **Environment Variables**: حماية API Keys
-- **Secure Storage**: تخزين آمن للبيانات
-- **Local Processing**: معالجة محلية للخصوصية
+### 🔒 Security & Privacy
+- **Environment Variables**: API Keys protection
+- **Secure Storage**: Safe data storage
+- **Local Processing**: Local processing for privacy
 
-## التثبيت السريع 🚀
+## Quick Installation 🚀
 
-### 1. تثبيت المتطلبات الأساسية
+### 1. Install Prerequisites
 
-تأكد من تثبيت Python 3.9+ و pip:
+Make sure Python 3.9+ and pip are installed:
 
 ```bash
 python --version
 ```
 
-### 2. إعداد المتغيرات البيئية
+### 2. Setup Environment Variables
 
-انسخ ملف `.env.example` إلى `.env` وعدل القيم:
+Copy `.env.example` to `.env` and edit the values:
 
 ```bash
 cp .env.example .env
 ```
 
-ثم عدل ملف `.env` وضع API Key الخاص بك:
+Then edit `.env` file and add your API Key:
 
 ```env
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-### 3. تثبيت المكتبات المطلوبة
+### 3. Install Required Libraries
 
 ```bash
 cd document-search-app
 pip install -r requirements.txt
 ```
 
-### 4. تشغيل التطبيق
+### 4. Run the Application
 
 ```bash
 python app.py
 ```
 
-افتح المتصفح على: **http://localhost:5000**
+Open browser at: **http://localhost:5000**
 
-## الاستخدام المتقدم 📖
+## Advanced Usage 📖
 
-### البحث الأساسي
-1. ارفع مستنداً من الصفحة الرئيسية
-2. اختر الفهرس من القائمة
-3. اكتب استعلام البحث
-4. شاهد النتائج مع Highlighting
+### Basic Search
+1. Upload a document from the homepage
+2. Select index from the dropdown
+3. Enter search query
+4. View results with highlighting
 
-### البحث المتقدم
-- استخدم الفلاتر لتحديد نوع الملف
-- اضبط الحد الأدنى لدرجة التطابق
-- اختر طريقة الترتيب (التطابق أو التاريخ)
+### Advanced Search
+- Use filters to specify file type
+- Set minimum match score
+- Choose sorting method (relevance or date)
 
-### المحادثة مع المستند
-1. اختر فهرساً
-2. اضغط "محادثة AI"
-3. اطرح أسئلتك
-4. النظام يتذكر سياق المحادثة
+### Chat with Document
+1. Select an index
+2. Click "AI Chat"
+3. Ask your questions
+4. System remembers conversation context
 
-### تصدير النتائج
-- اضغط على زر التصدير بعد البحث
-- اختر الصيغة (JSON, Excel, PDF)
-- سيتم تحميل الملف تلقائياً
+### Export Results
+- Click export button after search
+- Choose format (JSON, Excel, PDF)
+- File downloads automatically
 
-### لوحة التحكم
-- اذهب إلى `/dashboard`
-- شاهد الإحصائيات الشاملة
-- تتبع الأداء والاستخدام
-- امسح الـ Cache عند الحاجة
+### Dashboard
+- Go to `/dashboard`
+- View comprehensive statistics
+- Track performance and usage
+- Clear cache when needed
 
-## البنية التقنية 🏗️
+## Technical Architecture 🏗️
 
 ```
 document-search-app/
-├── app.py                  # تطبيق Flask الرئيسي
-├── models.py               # نماذج قاعدة البيانات
-├── cache_manager.py        # إدارة الـ Cache
-├── export_helper.py        # مساعد التصدير
-├── arabic_processor.py     # معالج اللغة العربية
-├── requirements.txt        # المكتبات المطلوبة
-├── .env                    # المتغيرات البيئية (لا تشاركه!)
-├── .env.example            # مثال للمتغيرات البيئية
-├── .gitignore             # ملفات يجب تجاهلها
+├── app.py                  # Main Flask application
+├── models.py               # Database models
+├── cache_manager.py        # Cache management
+├── export_helper.py        # Export helper
+├── arabic_processor.py     # Arabic language processor
+├── requirements.txt        # Required libraries
+├── .env                    # Environment variables (don't share!)
+├── .env.example            # Environment variables template
+├── .gitignore             # Files to ignore
 ├── templates/
-│   ├── index.html         # الصفحة الرئيسية
-│   └── dashboard.html     # لوحة التحكم
+│   ├── index.html         # Homepage
+│   └── dashboard.html     # Dashboard
 ├── static/
-│   ├── style.css          # التصميم
-│   └── script.js          # البرمجة الأمامية
-├── uploads/               # ملفات المستخدمين
-├── indexes/               # فهارس LEANN
-├── exports/               # الملفات المصدرة
-└── document_search.db     # قاعدة البيانات
+│   ├── style.css          # Styling
+│   └── script.js          # Frontend scripts
+├── uploads/               # User files
+├── indexes/               # LEANN indexes & chunks
+├── exports/               # Exported files
+└── document_search.db     # Database
 ```
 
-## التقنيات المستخدمة 💻
+## Technologies Used 💻
 
 ### Backend
-- **Flask 3.0**: إطار عمل الويب
-- **Flask-SQLAlchemy**: ORM لقاعدة البيانات
-- **LEANN**: قاعدة بيانات المتجهات
-- **PyPDF2**: معالجة ملفات PDF
-- **python-docx**: معالجة ملفات DOCX
-- **openpyxl**: قراءة Excel
-- **python-pptx**: قراءة PowerPoint
-- **ReportLab**: توليد PDF
-- **python-dotenv**: إدارة المتغيرات البيئية
+- **Flask 3.0**: Web framework
+- **Flask-SQLAlchemy**: Database ORM
+- **LEANN**: Vector database
+- **PyPDF2**: PDF processing
+- **python-docx**: DOCX processing
+- **openpyxl**: Excel reading
+- **python-pptx**: PowerPoint reading
+- **ReportLab**: PDF generation
+- **python-dotenv**: Environment variable management
 
 ### Frontend
-- **HTML5/CSS3**: البنية والتصميم
-- **JavaScript ES6+**: التفاعلية
-- **Fetch API**: الاتصال بالخادم
-- **CSS Variables**: الثيمات الديناميكية
+- **HTML5/CSS3**: Structure and design
+- **JavaScript ES6+**: Interactivity
+- **Fetch API**: Server communication
+- **CSS Variables**: Dynamic themes
 
 ### AI/ML
-- **OpenRouter API**: نماذج AI المتقدمة
-- **Context Management**: إدارة سياق المحادثات
-- **Arabic NLP**: معالجة اللغة العربية
+- **OpenRouter API**: Advanced AI models
+- **Context Management**: Conversation context management
+- **Arabic NLP**: Arabic language processing
 
 ### Database
-- **SQLite**: قاعدة بيانات خفيفة
-- **SQLAlchemy**: ORM متقدم
-- **Relationships**: علاقات بين الجداول
+- **SQLite**: Lightweight database
+- **SQLAlchemy**: Advanced ORM
+- **Relationships**: Inter-table relationships
 
-## الميزات المتقدمة 🎯
+## Advanced Features 🎯
 
-### نظام الـ Cache
-- Cache للبحث (5 دقائق)
-- Cache للمحادثات (10 دقائق)
-- تنظيف تلقائي
-- إحصائيات دقيقة
+### Cache System
+- Search cache (5 minutes)
+- Chat cache (10 minutes)
+- Automatic cleanup
+- Detailed statistics
 
-### معالجة اللغة العربية
-- إزالة التشكيل
-- توحيد الأحرف
+### Arabic Language Processing
+- Diacritic removal
+- Character normalization
 - Stop words filtering
-- استخراج الكلمات المفتاحية
+- Keyword extraction
 
-### قاعدة البيانات
-- تخزين تاريخ البحث
-- حفظ المحادثات
-- تتبع عمليات التصدير
-- إحصائيات الاستخدام
+### Database Features
+- Search history storage
+- Chat conversation saving
+- Export operation tracking
+- Usage statistics
 
 ## API Endpoints 🔌
 
-### المستندات
-- `POST /upload` - رفع مستند جديد
-- `GET /indexes` - قائمة الفهارس
-- `DELETE /delete/<index_name>` - حذف فهرس
+### Documents
+- `POST /upload` - Upload new document
+- `GET /indexes` - List indexes
+- `DELETE /delete/<index_name>` - Delete index
 
-### البحث
-- `POST /search` - البحث في فهرس
-- `POST /chat` - محادثة مع المستند
+### Search
+- `POST /search` - Search in index
+- `POST /chat` - Chat with document
 
-### التصدير
-- `POST /export/search` - تصدير نتائج البحث
-- `GET /export/chat/<session_id>` - تصدير المحادثات
+### Export
+- `POST /export/search` - Export search results
+- `GET /export/chat/<session_id>` - Export conversations
 
-### الإحصائيات
-- `GET /statistics` - الإحصائيات الشاملة
-- `GET /cache/stats` - إحصائيات الـ Cache
-- `POST /cache/clear` - مسح الـ Cache
-- `POST /analyze/text` - تحليل نص عربي
+### Statistics
+- `GET /statistics` - Comprehensive statistics
+- `GET /cache/stats` - Cache statistics
+- `POST /cache/clear` - Clear cache
+- `POST /analyze/text` - Analyze Arabic text
 
-### الصفحات
-- `GET /` - الصفحة الرئيسية
-- `GET /dashboard` - لوحة التحكم
-- **LEANN Vector Database**: البحث الدلالي
-- **Transformers**: نماذج اللغة
-- **Sentence Transformers**: التضمينات النصية
+### Pages
+- `GET /` - Homepage
+- `GET /dashboard` - Dashboard
 
-## التكوين المتقدم ⚙️
+## Advanced Configuration ⚙️
 
-### تغيير نموذج LLM
+### Change LLM Model
 
-في ملف `app.py`، عدّل:
+In `app.py`, modify:
 
 ```python
-llm_config = {
-    "type": "hf",           # أو "ollama" أو "openai"
-    "model": "gpt2"         # اسم النموذج
-}
+OPENROUTER_API_KEY = os.getenv('OPENROUTER_API_KEY', '')
+OPENROUTER_MODEL = os.getenv('OPENROUTER_MODEL', 'openai/gpt-oss-safeguard-20b')
 ```
 
-### خيارات Ollama (للخصوصية الكاملة)
+## Troubleshooting 🔧
 
-```python
-llm_config = {
-    "type": "ollama",
-    "model": "llama2"       # أو أي نموذج محلي
-}
-```
-
-### OpenAI API
-
-```python
-import os
-os.environ['OPENAI_API_KEY'] = 'your-key-here'
-
-llm_config = {
-    "type": "openai",
-    "model": "gpt-3.5-turbo"
-}
-```
-
-## استكشاف الأخطاء 🔧
-
-### خطأ: LEANN غير مثبت
+### Error: LEANN not installed
 
 ```bash
 pip install leann-core
 ```
 
-### خطأ: PyPDF2 غير مثبت
+### Error: PyPDF2 not installed
 
 ```bash
 pip install PyPDF2
 ```
 
-### خطأ: python-docx غير مثبت
+### Error: python-docx not installed
 
 ```bash
 pip install python-docx
 ```
 
-### مشكلة في الذاكرة مع الملفات الكبيرة
+### Memory issues with large files
 
-- قلل حجم `chunk_size` في app.py
-- استخدم ملفات أصغر
-- زد ذاكرة النظام
+- Reduce `chunk_size` in app.py
+- Use smaller files
+- Increase system memory
 
-## الأداء والتحسين 📈
+## Performance & Optimization 📈
 
-### نصائح للأداء الأفضل
+### Tips for Better Performance
 
-1. **حجم القطع (Chunk Size)**: 
-   - للنصوص العربية: 300-500 حرف
-   - للنصوص الإنجليزية: 500-1000 حرف
+1. **Chunk Size**: 
+   - Arabic texts: 300-500 characters
+   - English texts: 500-1000 characters
 
-2. **عدد النتائج (top_k)**:
-   - للبحث السريع: 3-5
-   - للبحث الشامل: 10-20
+2. **Number of Results (top_k)**:
+   - Quick search: 3-5
+   - Comprehensive search: 10-20
 
-3. **الذاكرة**:
-   - الحد الأدنى: 4GB RAM
-   - الموصى به: 8GB+ RAM
+3. **Memory**:
+   - Minimum: 4GB RAM
+   - Recommended: 8GB+ RAM
 
-## المساهمة 🤝
+## Contributing 🤝
 
-نرحب بمساهماتكم! يرجى قراءة [دليل المساهمة](CONTRIBUTING.md) للتفاصيل.
+We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
-### كيفية المساهمة
+### How to Contribute
 
-1. Fork المشروع
-2. أنشئ فرع للميزة (`git checkout -b feature/AmazingFeature`)
-3. Commit التغييرات (`git commit -m 'Add some AmazingFeature'`)
-4. Push للفرع (`git push origin feature/AmazingFeature`)
-5. افتح Pull Request
+1. Fork the project
+2. Create feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open Pull Request
 
-## الترخيص 📄
+## License 📄
 
-هذا المشروع مرخص تحت **MIT License** - انظر ملف [LICENSE](LICENSE) للتفاصيل.
+This project is licensed under **MIT License** - see [LICENSE](LICENSE) file for details.
 
 ```
 MIT License
@@ -351,57 +325,30 @@ MIT License
 Copyright (c) 2025 Dr. Zakaria Abokabera
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software...
+of this software and associated documentation files...
 ```
 
-## الدعم والتواصل 📧
+## Support & Contact 📧
 
 **Dr. Zakaria Abokabera**
-- 📧 Email: [your-email@example.com]
-- 💼 GitHub: [@yourusername](https://github.com/yourusername)
+- 📧 Email: zakariapharm@gmail.com
+- 💼 GitHub: [@Abokbera2024](https://github.com/Abokbera2024)
 - 🌐 LinkedIn: [Your Profile]
 
-## الشكر والتقدير 🙏
+## Acknowledgments 🙏
 
-- شكر خاص لمجتمع المطورين المفتوحين
-- Flask و SQLAlchemy للبنية التحتية الممتازة
-- OpenRouter لخدمات الذكاء الاصطناعي
+- Special thanks to the open-source developer community
+- Flask & SQLAlchemy for excellent infrastructure
+- OpenRouter for AI services
 
 ---
 
 <div align="center">
 
-**صُنع بـ ❤️ بواسطة Dr. Zakaria Abokabera**
+**Made with ❤️ by Dr. Zakaria Abokabera**
 
-⭐ إذا أعجبك المشروع، لا تنسَ إعطاءه نجمة!
+⭐ If you like this project, don't forget to give it a star!
 
-[Report Bug](https://github.com/yourusername/document-search-app/issues) • [Request Feature](https://github.com/yourusername/document-search-app/issues)
+[Report Bug](https://github.com/Abokbera2024/document-search-app/issues) • [Request Feature](https://github.com/Abokbera2024/document-search-app/issues)
 
 </div>
-
-
-## الدعم والمساعدة 💬
-
-- **LEANN Documentation**: https://github.com/yichuan-w/LEANN
-- **Issues**: افتح issue في المستودع
-- **المجتمع**: انضم لمجتمع LEANN
-
-## الإصدارات المستقبلية 🚀
-
-- [ ] دعم المزيد من أنواع الملفات (Excel, PowerPoint)
-- [ ] البحث في مجلدات كاملة
-- [ ] تصدير النتائج
-- [ ] دعم اللغات المتعددة
-- [ ] تحسينات في واجهة المستخدم
-- [ ] API للمطورين
-
-## شكر خاص 🙏
-
-- فريق LEANN على المكتبة الرائعة
-- مجتمع Python على الدعم المستمر
-
----
-
-صنع بـ ❤️ باستخدام LEANN
-
-**ملاحظة**: هذا التطبيق مفتوح المصدر ويعمل بشكل كامل على جهازك المحلي بدون إرسال أي بيانات للسحابة.
